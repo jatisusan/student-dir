@@ -1,0 +1,238 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  background: var(--gray-50);
+  color: var(--gray-500);
+  line-height: 1.5;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+:root {
+  /* Colors */
+  --primary-500: #2563eb;
+  /* --primary-500: #6aa5ff; */
+  --primary-600: #1d4ed8;
+
+  --danger-500: #dc2626;
+  --danger-600: #b91c1c;
+
+  --success-50: #d1fae5;
+  --success-500: #16a34a;
+
+  --warning-50: #fef9c3;
+  --warning-500: #ffb005;
+
+  --gray-50: #f8f9f9;
+  --gray-100: #f3f4f6;
+  --gray-200: #e5e7eb;
+  --gray-300: #9ca3af;
+  --gray-400: #374151;
+  --gray-500: #111827;
+
+  --white: #ffffff;
+
+  /* Spacing */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+
+  /* Radius */
+  --rounded-sm: 6px;
+  --rounded-md: 10px;
+  --rounded-lg: 14px;
+
+  /* Font sizes */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+
+  /* Shadow */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+}
+
+.header h1 {
+  font-size: var(--text-xl);
+  color: var(--primary-500);
+  margin-bottom: var(--space-xs);
+}
+
+.header p {
+  font-size: var(--text-sm);
+  color: var(--gray-300);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2xl);
+  margin-bottom: var(--space-2xl);
+}
+
+label {
+  font-size: var(--text-sm);
+  color: var(--gray-700);
+  margin-right: var(--space-sm);
+}
+
+input,
+select {
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded-sm);
+  border: 1px solid var(--gray-300);
+  font-size: var(--text-sm);
+  background: var(--white);
+  transition: border 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: var(--primary-600);
+}
+
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-lg);
+  margin: var(--space-xl) 0;
+}
+
+.student-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin: var(--space-xl) 0;
+}
+
+.student-card {
+  background: var(--white);
+  border-radius: var(--rounded-md);
+  box-shadow: var(--shadow-sm);
+  font-size: var(--text-sm);
+  color: var(--gray-400);
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.student-grid .student-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  text-align: center;
+  padding: var(--space-xl);
+}
+
+.student-list .student-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-lg);
+}
+
+.student-grid .student-card .delete-icon {
+  position: absolute;
+  top: var(--space-sm);
+  right: var(--space-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--text-xs);
+  cursor: pointer;
+}
+
+.student-list .student-card .delete-icon {
+  margin-left: var(--space-2xl);
+}
+
+.student-list .student-card .card-desc {
+  display: flex;
+  flex: 1;
+  justify-content: space-between;
+  align-items: center;
+}
+.student-grid .student-card .card-desc {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.student-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.student-card h3 {
+  font-size: var(--text-md);
+  color: var(--gray-500);
+}
+
+.student-card img {
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+.student-grid .student-card img {
+  height: 90px;
+  width: 90px;
+}
+.student-list .student-card img {
+  height: 60px;
+  width: 60px;
+  margin-right: var(--space-xl);
+}
+
+.floating {
+  position: fixed;
+  bottom: var(--space-xl);
+  right: max(var(--space-lg), calc((100vw - 1100px) / 2 + var(--space-lg)));
+}
+
+.top-badge {
+  position: absolute;
+  bottom: -8px;
+  right: var(--space-lg);
+  border-radius: var(--rounded-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Mobile: < 640px */
+@media (max-width: 639px) {
+  .student-list .student-card .card-desc {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-xs);
+  }
+}
+

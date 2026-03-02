@@ -1,0 +1,26 @@
+.badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-sm);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  width: fit-content;
+  margin: var(--space-sm) 0;
+}
+
+.badge-success {
+  background: var(--success-50);
+  color: var(--success-500);
+}
+
+.badge-warning {
+  background: var(--warning-50);
+  color: var(--warning-500);
+}
+
+.badge-neutral {
+  background: var(--gray-100);
+  color: var(--gray-400);
+}
